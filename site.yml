@@ -1,0 +1,28 @@
+---
+
+# DODICESIMO PLAY: Creazione utenti Rancher via API
+- name: Create Rancher users via API
+  hosts: masters
+  become: yes
+  gather_facts: no
+  roles:
+    - { role: rancher_create_users, tags: ['create_users'] }
+
+
+
+- name: Create Rancher Projects
+  hosts: masters
+  become: yes
+  gather_facts: no
+  roles:
+    - role: rancher_create_projects
+      tags: [create_projects]
+
+
+# TREDICESIMO PLAY: Assegnazione Project Owners
+- name: Assign Project Owners to Rancher Projects
+  hosts: masters
+  become: yes
+  gather_facts: no
+  roles:
+    - { role: rancher_assign_project_owner, tags: ['assign_owners'] }

@@ -1,0 +1,37 @@
+---
+# Variabili comuni per tutti gli host
+
+# Dominio e credenziali
+rancher_domain: "rancher-svil.sintesi.almaviva.it"
+rancher_password: "Almaviva1234!"
+
+
+ansibleSshHost: "localhost"
+
+# Master node configuration (per kubectl setup sui new_managers)
+master_node_ip: "10.205.63.34"
+master_node_user: "root"
+# master_node_name usa rancher_domain (evita duplicazioni)
+kubeconfig_path: "/root/.kube/config"
+
+
+rancher_users:
+  - username: "d.pascolini"
+    display_name: "Daniele Pascolini"
+    password: "SuperSecure123!"
+
+# ============================================
+# 🧱 Rancher projects definition
+# ============================================
+rancher_api_user: "admin"
+
+rancher_projects:
+  - name: "daniele"                  
+    description: "Ansible automation Project test"
+
+# ============================================
+# 🔑 Rancher project owner assignments
+# ============================================
+project_owner_assignments:
+  - username: "d.pascolini"
+    project_name: "daniele"
