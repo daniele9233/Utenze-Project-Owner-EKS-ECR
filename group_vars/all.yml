@@ -35,3 +35,16 @@ rancher_projects:
 project_owner_assignments:
   - username: "d.pascolini"
     project_name: "daniele"
+
+# ============================================
+# 🔐 ECR (Elastic Container Registry) Configuration
+# ============================================
+# Configurazione per lo script di refresh token ECR su Rancher
+ecr_kubeconfig_path: "/home/ubuntu/sintesi-svil.yaml"
+ecr_aws_account_name: "rancher_ecr_r"
+ecr_aws_access_key_id: "AKIA45Y2RO4564564564TGM3"
+ecr_aws_secret_access_key: "lH/mytX8HwsIMw5w5ghhhhhx71ZOl0sgfLePWauIixKH3"
+ecr_aws_region: "eu-south-1"
+ecr_aws_account_id: "8885465468693"
+ecr_secret_name: "aws-ecr-secret"
+ecr_docker_email: "isc@almaviva.it"
