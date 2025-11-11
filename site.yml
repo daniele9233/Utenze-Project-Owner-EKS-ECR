@@ -30,6 +30,7 @@
 # QUATTORDICESIMO PLAY: Deploy ECR Refresh Token Script
 - name: Deploy ECR refresh token script to Rancher master
   hosts: masters
+  connection: local
   become: yes
   gather_facts: no
   roles:
