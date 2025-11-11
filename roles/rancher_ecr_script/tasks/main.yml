@@ -1,0 +1,31 @@
+---
+# ============================================
+# DEPLOY ECR REFRESH TOKEN SCRIPT
+# ============================================
+
+- name: Copy ECR refresh token script to Rancher master node
+  template:
+    src: ecr_refresh_token.sh.j2
+    dest: /home/ubuntu/ecr_refresh_token.sh
+    owner: ubuntu
+    group: ubuntu
+    mode: '0755'
+  register: script_deployed
+
+- name: Display script deployment status
+  debug:
+    msg: "ECR refresh token script deployed successfully to /home/ubuntu/ecr_refresh_token.sh"
+  when: script_deployed.changed
+
+- name: Verify script exists and is executable
+  stat:
+    path: /home/ubuntu/ecr_refresh_token.sh
+  register: script_stat
+
+- name: Display script verification
+  debug:
+    msg:
+      - "Script exists: {{ script_stat.stat.exists }}"
+      - "Script is executable: {{ script_stat.stat.executable | default(false) }}"
+      - "Script owner: {{ script_stat.stat.pw_name | default('N/A') }}"
+  when: script_stat.stat.exists

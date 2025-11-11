@@ -1,0 +1,25 @@
+#!/bin/bash
+
+export KUBECONFIG={{ ecr_kubeconfig_path }}
+export DOCKER_USER=AWS
+export AWS_ACCOUNT={{ ecr_aws_account_name }}
+export AWS_ACCESS_KEY_ID={{ ecr_aws_access_key_id }}
+export AWS_SECRET_ACCESS_KEY={{ ecr_aws_secret_access_key }}
+export AWS_DEFAULT_REGION={{ ecr_aws_region }}
+
+if [ "$1" = "" ]
+then
+   echo "Manca il parametro del namespace"
+   exit 1
+fi
+
+NAMESPACE=$1
+AWS_ACCOUNT_ID={{ ecr_aws_account_id }}
+AWS_ECR={{ ecr_secret_name }}
+
+/usr/local/bin/kubectl delete secret $AWS_ECR -n $NAMESPACE
+/usr/local/bin/kubectl create secret docker-registry $AWS_ECR -n $NAMESPACE \
+--docker-server=$AWS_ACCOUNT_ID.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com \
+--docker-username=$DOCKER_USER \
+--docker-password=$(/usr/local/bin/aws ecr --region $AWS_DEFAULT_REGION get-login-password) \
+--docker-email={{ ecr_docker_email }}
